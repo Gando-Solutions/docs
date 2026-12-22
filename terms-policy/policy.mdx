@@ -5,9 +5,9 @@ icon: "user-police"
 sidebarTitle: "Politique de confidentialité"
 ---
 
-**Date d'entrée en vigueur : 11/12/2026**
+**Date d'entrée en vigueur : 22/01/2027**
 
-La présente politique décrit comment **Gando** traite vos données personnelles lorsque vous utilisez nos services de sécurisation de caution sans blocage de fonds, y compris lorsque la caution est réglée avec la réservation (paiement combiné), que vous soyez **loueur** (client professionnel) ou **client final** (locataire payant la sécurisation).
+La présente politique décrit comment **Gando** traite vos données personnelles lorsque vous utilisez nos services de sécurisation de caution sans blocage de fonds, y compris lorsque la caution est réglée avec la réservation (paiement combiné), et de caution avec pré-autorisation (blocage temporaire d'une somme sur la carte bancaire), que vous soyez **loueur** (client professionnel) ou **client final** (locataire qui constitue la caution).
 
 Nous avons rédigé ce document pour qu'il soit lisible. Si une formulation reste obscure, écrivez-nous à [contact@gando.app](mailto:contact@gando.app).
 
@@ -33,7 +33,8 @@ Nous avons rédigé ce document pour qu'il soit lisible. Si une formulation rest
 | Coordonnées | E-mail, téléphone, adresse postale | Client final, loueur |
 | Données de connexion | Identifiant, mot de passe (haché), tokens OAuth | Loueur |
 | Données contractuelles | Montant et durée de la caution, références de location | Client final, loueur |
-| Données de paiement | Empreinte 3DS (token de carte non-bloquant), IBAN pour virement loueur | Client final, loueur |
+| Données de paiement | Empreinte 3DS (token de carte non-bloquant), IBAN pour virement loueur. Caution avec pré-autorisation : carte enregistrée auprès du prestataire de paiement sous forme d'identifiant technique, marque, quatre derniers chiffres, pays ; jamais le numéro complet | Client final, loueur |
+| Preuve d'acceptation (caution avec pré-autorisation) | Date, heure et version des conditions générales acceptées, accord donné au renouvellement | Client final |
 | Facturation du paiement combiné | Client final : nom, prénom, adresse postale. Loueur : dénomination, adresse, SIRET, numéro de TVA | Client final, loueur |
 | Empreinte d'identité bancaire | Empreinte (hachage) de l'e-mail, du prénom, du nom et de la date de naissance | Client final |
 | Justificatifs (en cas d'encaissement) | Contrat de location, photos, devis, état des lieux | Loueur |
@@ -45,6 +46,7 @@ Nous avons rédigé ce document pour qu'il soit lisible. Si une formulation rest
 | :-- | :-- | :-- |
 | Données bancaires (open banking) | **Bridge**, prestataire agréé DSP2 par l'ACPR | Client final |
 | Données de paiement et anti-fraude | **Stripe**, **Inflow** (prestataires de services de paiement) | Client final, loueur |
+| Données de la pré-autorisation (cf. §6.5) : statut, date d'échéance, résultat de l'authentification, marque, quatre derniers chiffres et pays de la carte, identifiant technique de la carte enregistrée, contestations bancaires éventuelles | **Revolut** (prestataire de services de paiement) | Client final |
 | Date d'expiration de la carte | Prestataire de paiement, lorsqu'il la fournit | Client final |
 | Caractéristiques de la carte présentée au paiement (cf. §5.6) : banque émettrice, pays, type (débit, crédit, prépayée, professionnelle), marque, quatre derniers chiffres, empreinte technique | Prestataire de paiement, lorsqu'il les fournit | Client final |
 | Données transmises par le loueur | Référence du locataire, montant, durée de la location | Client final |
@@ -67,6 +69,8 @@ Nous avons rédigé ce document pour qu'il soit lisible. Si une formulation rest
 | Sécurisation de la caution (client final) | Exécution du contrat (Art. 6.1.b) | Durée de la caution \+ 5 ans |
 | Analyse de solvabilité via open banking (cf. §5) | Consentement explicite (Art. 6.1.a) \+ intérêt légitime | Données bancaires brutes : **90 jours** • Résultat agrégé : 5 ans |
 | Empreinte 3DS sans blocage de fonds | Exécution du contrat | Durée de la sécurisation \+ 13 mois (gestion des contestations) |
+| Pré-autorisation sur carte : pose, renouvellement, libération et encaissement (cf. §6.5) | Exécution du contrat (Art. 6.1.b) | Durée de la caution + 13 mois (gestion des contestations) |
+| Enregistrement de la carte pour le renouvellement de la pré-autorisation (cf. §6.5) | Exécution du contrat (Art. 6.1.b) | Jusqu'à la clôture de la caution avec pré-autorisation (libération, encaissement ou expiration) |
 | Recouvrement amiable automatisé | Exécution du contrat | 5 ans après extinction de la créance |
 | Recouvrement contentieux / judiciaire | Intérêt légitime (Art. 6.1.f) \+ obligation légale | 5 ans après clôture du dossier |
 | Lutte contre le blanchiment (LCB-FT) | Obligation légale (Art. L561-12 CMF) | 5 ans après fin de la relation d'affaires |
@@ -88,8 +92,9 @@ Nous avons rédigé ce document pour qu'il soit lisible. Si une formulation rest
 
 Vos données peuvent être partagées avec les destinataires suivants, **uniquement dans la mesure nécessaire** à la finalité concernée :
 
-- **Le loueur** ayant créé la caution : identité, statut de la caution, et — uniquement en cas d'activation de la garantie Gando — justificatifs liés à l'encaissement.
+- **Le loueur** ayant créé la caution : identité, statut de la caution, et — uniquement en cas d'activation de la garantie Gando — justificatifs liés à l'encaissement. Pour une caution avec pré-autorisation, il voit aussi la marque, les quatre derniers chiffres et le pays de votre carte, ainsi que l'échéance du blocage.
 - **Stripe** et **Inflow** (prestataires de services de paiement) : exécution des paiements, gestion des empreintes 3DS, des virements et de l'anti-fraude. Le prestataire de paiement nous communique les caractéristiques de la carte utilisées pour le contrôle décrit au §5.6.
+- **Revolut** (prestataire de services de paiement), pour la caution avec pré-autorisation : saisie et enregistrement de la carte, authentification, pose, renouvellement, libération et encaissement de la pré-autorisation, contestations bancaires et anti-fraude. Revolut traite aussi ces données pour son propre compte, en tant que responsable de traitement (obligations réglementaires, lutte contre la fraude), selon la politique de confidentialité publiée sur son site.
 - **Bridge** (Agrégateur agréé DSP2 par l'ACPR) : connexion bancaire et récupération des données nécessaires au scoring, y compris lors de la réutilisation d'une connexion existante (cf. §5.5).
 - **Le loueur**, dans le cadre d'un paiement combiné : factures et avoirs émis en son nom à votre attention (identité, adresse, montants). Il ne reçoit jamais le résultat de l'analyse de solvabilité d'une caution conclue avec un autre loueur.
 - **Pennylane** : émission des factures et avoirs des frais de sécurisation Gando dans le cadre d'un paiement combiné, et tenue de la comptabilité de Gando.
@@ -107,7 +112,7 @@ Chaque sous-traitant agit sur la base d'un contrat conforme à l'article 28 du R
 
 ## **5. Analyse de solvabilité via open banking et décision automatisée**
 
-Cette section concerne les **clients finaux** uniquement. Elle ne s'applique pas aux cautions sécurisées sans analyse de solvabilité (offre Swift, ou offre Custom sans analyse) : aucune connexion bancaire n'est alors demandée.
+Cette section concerne les **clients finaux** uniquement. Elle ne s'applique pas aux cautions sécurisées sans analyse de solvabilité (offre Swift, ou offre Custom sans analyse) : aucune connexion bancaire n'est alors demandée. Elle ne s'applique pas non plus aux cautions avec pré-autorisation, qui ne comportent ni connexion bancaire ni analyse de solvabilité.
 
 ### **5.1 En quoi consiste l'analyse**
 
@@ -171,7 +176,7 @@ Au paiement, lorsque le prestataire de paiement nous communique la banque émett
 
 ## **6. Recouvrement et avance Gando**
 
-Cette section concerne les **clients finaux** dont la caution fait l'objet d'un encaissement par le loueur en cas de dommage.
+Cette section concerne les **clients finaux** dont la caution fait l'objet d'un encaissement par le loueur en cas de dommage. Les §6.1 à 6.4 ne concernent que la caution sans blocage de fonds. La caution avec pré-autorisation, qu'elle soit encaissée ou non, est décrite au §6.5.
 
 ### **6.1 Phase 1 — Recouvrement amiable automatisé (12 jours)**
 
@@ -210,6 +215,19 @@ En cas d'échec persistant, votre dossier peut être transmis à :
 
 Les dossiers de recouvrement sont conservés **5 ans** après l'extinction de la créance ou la clôture du dossier judiciaire (délai de prescription civile, Art. 2224 du Code civil).
 
+### **6.5 Caution avec pré-autorisation**
+
+Lorsque le loueur le propose, vous pouvez constituer une caution avec pré-autorisation à la place de la caution sans blocage de fonds.
+
+- **Blocage** : le montant de la caution est bloqué sur votre carte bancaire, sans être débité, pour **30 jours** au plus par pré-autorisation. Le blocage prend fin par la libération de la caution par le loueur, par son expiration à l'échéance ou par un encaissement.
+- **Saisie de la carte** : vous saisissez votre carte dans le composant de paiement de **Revolut**, avec une authentification 3-D Secure. Gando ne voit et ne conserve jamais le numéro complet de votre carte ni son cryptogramme.
+- **Enregistrement de la carte** : votre carte est enregistrée chez Revolut dans un seul but, renouveler la pré-autorisation de cette caution lorsque la location dure plus longtemps que le blocage. Le renouvellement se fait sans nouvelle authentification, dans la limite du nombre maximal annoncé avant la constitution de la caution. Vous êtes informé par e-mail avant et après chaque renouvellement.
+- **Encaissement** : le loueur peut procéder à un seul encaissement, dans la limite de la somme bloquée. Le reliquat est libéré. Aucune des mesures de recouvrement décrites aux §6.1 à 6.3 ne s'applique.
+- **Aucune analyse de solvabilité** : nous ne demandons pas de connexion bancaire, n'analysons pas votre solvabilité et ne prenons aucune décision automatisée à votre égard.
+- **Conservation** : votre carte reste enregistrée jusqu'à la clôture de la caution. Les données de la pré-autorisation sont conservées pendant la durée de la caution puis 13 mois, pour la gestion des contestations. Les données de la caution elle-même, dont la preuve de votre acceptation, sont conservées 5 ans après son terme (cf. section 3).
+
+**Base légale :** exécution du contrat (Art. 6.1.b RGPD).
+
 ---
 
 ## **7. Transferts de données hors Union européenne**
@@ -220,6 +238,7 @@ La majorité de nos prestataires hébergent vos données dans l'Union européenn
 | :-- | :-- | :-- |
 | Stripe | États-Unis | Clauses contractuelles types (CCT) de la Commission européenne \+ Data Privacy Framework |
 | PostHog (option Cloud US) | États-Unis | CCT \+ pseudonymisation |
+| Revolut | Union européenne ; transferts possibles hors de l'Espace économique européen pour l'exécution des paiements, l'assistance et la lutte contre la fraude | Garanties contractuelles de protection des données mises en place par Revolut (détail à demander à Revolut : [dpo@revolut.com](mailto:dpo@revolut.com)) |
 
 Vous pouvez obtenir une copie de ces garanties en écrivant à [dpo@gando.app](mailto:dpo@gando.app).
 
